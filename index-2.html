@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scrivi adesso · Calendario dell’Avvento della Scrittur-Anima</title>
+<meta name="description" content="Ogni giorno un esercizio di Scrittur-Anima del Prof. Antonio Cucciniello: leggi, fai partire il timer e scrivi per dieci minuti.">
+<meta property="og:title" content="Scrivi adesso · Calendario dell’Avvento della Scrittur-Anima">
+<meta property="og:description" content="Un esercizio al giorno, dieci minuti, fino a Natale.">
+<meta name="theme-color" content="#173B2E">
+<style>html,body{margin:0}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday, intimate: a quiet writing desk at night
+   IDEA the advent calendar door opens onto a sheet of paper and a 10-minute clock
+   PICTURE the timer dial drawn large beside the exercise; the paper is the working surface
+   COLOUR night navy ground, cream paper, gold for the door, the dial and the one action
+   TYPE Libre Caslon Display + Manrope (same as the Instagram stories)
+   LAYOUT laptop: exercise+dial left, paper right; phone: exercise, dial bar (sticky while running), paper, then the 24 doors */
+:root{color-scheme:dark;--night:#173B2E;--night2:#1F4838;--cream:#F6F2EA;--ink:#1D1F2B;--gold:#F2D16B;--muted:#D6E2D8;--red:#A8322D;--line:#E2DACB;--soft:#5D5F70}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--night);color:var(--cream)}
+body{font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px}
+h1{font:400 clamp(34px,5vw,50px)/1.05 "Libre Caslon Display",Georgia,serif;margin:0;letter-spacing:-.01em}
+.kick{color:var(--gold);font-weight:600;font-size:15px;margin:0 0 6px}
+.priv{color:var(--muted);font-size:14px;margin:0;max-width:34em}
+.intro{margin:12px 0 0;max-width:40em;font-size:17px;color:var(--cream)}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;margin-top:28px;align-items:start}
+.card{background:var(--night2);border:1px solid #2F5C4A;border-radius:20px;padding:24px}
+.ex{display:flex;gap:18px;align-items:flex-start}
+.door{flex:none;width:84px;height:96px;border:2px solid var(--gold);border-radius:42px 42px 8px 8px;display:grid;place-items:center;text-align:center;padding-top:8px}
+.door b{display:block;font:400 44px/1 "Libre Caslon Display",serif;color:var(--gold)}
+.door span{font:italic 13px/1 "Libre Caslon Text",serif;color:var(--muted)}
+h2{font:400 32px/1.1 "Libre Caslon Display",serif;margin:4px 0 0}
+.prompt{margin:16px 0 0;font-size:17px;color:var(--cream)}
+.tail{margin:16px 0 0;padding-top:14px;border-top:1px solid #2F5C4A}
+.tail small{display:block;color:var(--muted);font-weight:600;font-size:13px;margin-bottom:4px}
+.tail p{margin:0;font:italic 19px/1.35 "Libre Caslon Text",serif;color:var(--gold)}
+.timer{margin-top:18px;display:flex;gap:20px;align-items:center}
+.dial{position:relative;flex:none;width:168px;height:168px}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial .t{position:absolute;inset:0;display:grid;place-items:center;font:400 42px/1 "Libre Caslon Display",serif;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button{font:600 16px Manrope,sans-serif;border-radius:999px;padding:0 20px;min-height:46px;cursor:pointer;border:2px solid var(--gold);background:transparent;color:var(--gold)}
+button.main{background:var(--gold);color:var(--ink)}
+button:hover{filter:brightness(1.08)}
+button:focus-visible,textarea:focus-visible,.doors button:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+.msg{font-size:15px;color:var(--muted);margin:10px 0 0;min-height:1.4em}
+.paper{background:var(--cream);color:var(--ink);border-radius:20px;padding:20px 24px 14px;display:flex;flex-direction:column;min-height:560px}
+.paper label{font-weight:600;font-size:14px;color:var(--soft)}
+textarea{flex:1;width:100%;min-height:460px;margin-top:8px;border:0;resize:vertical;background:transparent;color:var(--ink);font:18px/32px "Libre Caslon Text",Georgia,serif;background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-attachment:local;padding:0 2px}
+textarea:focus{outline:none}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:10px;font-size:14px;color:var(--soft)}
+.foot button{min-height:40px;font-size:14px;border-color:var(--ink);color:var(--ink)}
+.doors{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;margin-top:16px}
+.doors button{padding:6px 0 0;min-height:64px;border-radius:30px 30px 6px 6px;font:400 26px "Libre Caslon Display",serif;border:2px solid var(--gold);background:transparent;color:var(--gold)}
+.doors button[aria-current=true]{background:var(--red);color:var(--cream)}
+.doors button:disabled{border-color:#3E6655;color:#8FA99A;cursor:not-allowed}
+.doors button.done::after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:currentColor;margin:2px auto 0}
+h3{font:400 26px/1.1 "Libre Caslon Display",serif;margin:0}
+.note{color:var(--muted);font-size:14px;margin:6px 0 0}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.doors{grid-template-columns:repeat(6,minmax(0,1fr))}.timer{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--night2);margin-inline:-24px;padding:10px 24px;border-radius:0 0 16px 16px}.dial{width:112px;height:112px}.dial .t{font-size:30px}.paper{min-height:0}textarea{min-height:380px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="band">
+<div class="wrap">
+  <div class="top">
+    <div>
+      <p class="kick">Calendario dell’Avvento della Scrittur-Anima</p>
+      <h1>Scrivi adesso</h1>
+      <p class="intro">Non hai a portata di mano un foglio bianco e una penna? Nessun problema: il Prof. Antonio Cucciniello ha portato la <span style="white-space:nowrap">Scrittur-Anima</span> anche qui, in digitale. Leggi l’esercizio del giorno, fai partire il timer e scrivi per dieci minuti, senza fermarti e senza correggere.</p>
+    </div>
+    <p class="priv">Quello che scrivi resta solo su questo dispositivo: nessuno lo legge, nemmeno noi. Per conservarlo usa «Salva o invia».</p>
+  </div>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="exTitle">
+      <div class="ex">
+        <div class="door" aria-hidden="true"><div><b id="doorN">1</b><span>dicembre</span></div></div>
+        <div>
+          <p class="kick" id="exDate" style="margin:0">Casella di oggi</p>
+          <h2 id="exTitle">Gioia</h2>
+        </div>
+      </div>
+      <p class="prompt" id="exPrompt"></p>
+      <div class="tail"><small id="exKind"></small><p id="exTail"></p></div>
+
+      <div class="timer">
+        <div class="dial" role="timer" aria-live="off" aria-label="Tempo rimasto">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#2F5C4A" stroke-width="7"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="#F2D16B" stroke-width="7" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="0"/></svg>
+          <div class="t" id="clock">10:00</div>
+        </div>
+        <div>
+          <div class="btns">
+            <button class="main" id="go" type="button">Inizia i 10 minuti</button>
+            <button id="reset" type="button">Ricomincia</button>
+          </div>
+          <p class="msg" id="msg" aria-live="polite">Quando parte il tempo, scrivi senza fermarti e senza correggere.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper">
+      <label for="txt" id="paperLabel">Il tuo foglio</label>
+      <textarea id="txt" placeholder="Comincia da qui. Non pensare a come scrivi: lascia andare le dita."></textarea>
+      <div class="foot">
+        <span id="count">0 parole</span>
+        <span class="btns"><button id="share" type="button" class="main" style="border-color:var(--ink);background:var(--ink);color:var(--cream)">Salva o invia</button><button id="dl" type="button">Scarica .txt</button><button id="clear" type="button">Cancella il foglio</button></span>
+      </div>
+    </section>
+  </div>
+
+  <section style="margin-top:36px" aria-labelledby="dTitle">
+    <h3 id="dTitle">Le 24 caselle</h3>
+    <p class="note">Si apre una casella al giorno. Il pallino indica i fogli in cui hai già scritto.</p>
+    <div class="doors" id="doors"></div>
+  </section>
+</div>
+</div>
+
+<script>
+{
+const Q="Alla fine chiediti",C="Completa la frase",N="Ricorda";
+const DAYS=[
+["Gioia","Torna con la mente a un momento in cui sei stato davvero felice. Anche piccolo: una risata, un abbraccio, un pomeriggio con chi ami. Raccontalo come se stesse succedendo adesso: cosa vedi, cosa senti, chi c’è con te?",Q,"«Che cosa mi rende davvero felice?»"],
+["Ricordi","Pensa a un episodio importante della tua vita, bello o difficile: scegli tu. Lasciati andare al flusso dei pensieri e trasformali in parole, senza preoccuparti di stile, grammatica o ortografia.",N,"Nessuno leggerà quello che scrivi, a meno che tu non voglia condividerlo."],
+["Il bagaglio","Devi partire, non sai dove. Hai una sola valigia e puoi portare cinque cose, non per forza oggetti: una persona, un ricordo, un profumo, una promessa. Che cosa scegli? Che cosa lasci a casa? E perché?",C,"«Se potessi partire con una sola cosa, porterei con me…»"],
+["Sorpresa","Pensa a qualcosa che è successo e che non avevi previsto: una notizia, un incontro, un cambiamento improvviso. Torna all’istante in cui hai capito che era tutto diverso. Cosa hai provato? Cosa è cambiato dentro di te?",C,"«Se quella sorpresa non fosse mai accaduta, oggi sarei…»"],
+["Bambino interiore","Chiudi gli occhi e guarda te stesso da bambino. Respira e senti la tenerezza che ti suscita. Poi scrivigli: digli che lo vedi, che riconosci la sua presenza e che farai di tutto per guarire le sue ferite.",N,"Questo scritto è destinato unicamente a te."],
+["La casa che ti aspetta","Davanti a te c’è una casa che, stranamente, senti di conoscere. La porta è socchiusa. Entri. Quali stanze ti attirano e in quali non vuoi entrare? Apri una porta: dentro c’è qualcosa che parla di te.",C,"«La casa che ho visitato mi ha ricordato che dentro di me…»"],
+["Rabbia","Pensa a una volta in cui ti sei sentito davvero arrabbiato: un’ingiustizia, una delusione, un momento in cui non ti sei sentito rispettato. Scrivi tutto quello che avresti voluto dire e non hai detto. Senza censurarti.",Q,"«Che cosa stava difendendo la mia rabbia?»"],
+["L’albero dei ricordi","Oggi in tante case si fa l’albero. Immagina di decorare il tuo con i momenti di quest’anno: ogni pallina è un ricordo. Quali appendi in alto, ben in vista? Quali nascondi dietro, dove nessuno li vede?",Q,"«Quale ricordo di quest’anno merita il posto più luminoso?»"],
+["Paura","Pensa a una situazione in cui hai avuto paura, piccola o grande, recente o lontana. Torna a quel momento e ascoltala: dove la sentivi nel corpo? Cosa avresti voluto fare: scappare, nasconderti, affrontarla?",Q,"«Quella paura da cosa voleva proteggermi?»"],
+["Una giornata senza paura","Immagina di svegliarti e scoprire che per 24 ore la paura non esiste. Puoi dire ciò che pensi, fare la telefonata che rimandi da mesi, partire. Cosa fai per prima cosa? Chi vai a cercare?",C,"«Se per un giorno non avessi paura, finalmente…»"],
+["Il museo delle cose perdute","Entri in un museo che custodisce solo ciò che hai perduto: un giocattolo, una voce, un luogo, una persona, una versione di te che non esiste più. Davanti a cosa ti fermi? Cosa ti dice? E tu cosa rispondi?",C,"«Vorrei riportare con me dal museo…»"],
+["Tristezza","Lascia affiorare un ricordo che porta con sé un po’ di tristezza. Non allontanarla: guardala. Cosa avresti voluto in quel momento? Inizia così e non fermarti: «Se potessi tornare a quel momento, vorrei dirti…»",Q,"«Che cosa mi stava chiedendo quella tristezza?»"],
+["La luce","Oggi è Santa Lucia, la festa della luce. Pensa a chi o a cosa, quest’anno, ti ha fatto luce in un momento buio: una persona, una frase, un luogo, una canzone. Raccontalo.",Q,"«A chi potrei fare luce io, adesso?»"],
+["Disprezzo","Pensa a una persona o a un comportamento che proprio non sopporti. Scrivigli tutto quello che non hai mai detto, senza paura di essere giudicato. Poi guarda dentro di te: perché ti colpisce così tanto?",Q,"«Che cosa di ciò che disprezzo negli altri non vorrei mai diventare?»"],
+["Disgusto","Pensa a qualcosa che ti provoca disgusto: non solo un sapore o un odore, ma anche un comportamento o un modo di trattare gli altri che non riesci ad accettare. Descrivi ciò che senti, senza giudicarlo.",Q,"«Che cosa dice questo rifiuto di ciò che è importante per me?»"],
+["Ciò che conta","Pensa alle persone, alle scelte e ai momenti che hanno avuto un significato vero per te: una scelta di cui sei orgoglioso, una persona che hai ammirato. Non cercare i valori giusti: cerca quelli tuoi.",Q,"Rileggi e trova le tre parole che ti rappresentano di più."],
+["Segreti","Pensa a qualcosa che non hai mai confessato a nessuno, o che hai ignorato fingendo che non esistesse. È il momento di tirarlo fuori. Scrivi senza fermarti, senza preoccuparti di come scrivi.",N,"Nessuno leggerà quello che scrivi, a meno che tu non voglia condividerlo."],
+["Frammenti","Pensa all’evento che più ha scosso la tua vita. Respira e prova a sentire le emozioni di quel preciso momento. Poi lascia che diventino parole, una dopo l’altra, senza fermarti.",N,"Questo scritto è destinato unicamente a te."],
+["Il messaggio dal futuro","Una mattina trovi un messaggio sul telefono, senza numero: «Sono io. Tu, tra dieci anni.» Cosa ti racconta? Cosa ha imparato? Cosa ti chiede di non dimenticare? Scrivi la vostra conversazione.",C,"«Se il me di domani potesse lasciarmi una sola frase, vorrei che fosse…»"],
+["La vita che vorrei","Immagina una vita libera dai limiti che senti oggi: niente doveri, aspettative o paure. Dove sei? Con chi? Come passi le giornate? Che persona sei diventato? Non censurare i tuoi sogni.",Q,"«Che cosa desidero veramente?»"],
+["La notte più lunga","Oggi è il solstizio d’inverno, la notte più lunga dell’anno: da domani la luce torna a crescere. Scrivi cosa vuoi lasciare in questa notte: un pensiero, un peso, un’abitudine che non ti serve più.",C,"«Da domani, insieme alla luce, voglio far crescere…»"],
+["Il regalo che non si compra","Pensa a una persona importante per te. Se potessi regalarle qualcosa che non si trova in nessun negozio, cosa sarebbe? Del tempo, un grazie, una scusa, una verità? Scrivile come glielo daresti.",Q,"«Che cosa mi impedisce di farglielo davvero?»"],
+["La letterina","Da bambini la scrivevamo senza vergogna. Riprova oggi: scrivi la tua letterina di Natale, ma chiedi solo cose che non si possono incartare.",Q,"«Quale di questi desideri posso iniziare a realizzare da solo?»"],
+["Il regalo per te","Ultima casella. Rileggi ciò che hai scritto in questi giorni e scrivi una lettera a te stesso: quali emozioni sono venute fuori? Che cosa hai scoperto? Ti sei sentito più libero?",Q,"«Come mi sento adesso, dopo aver scritto?»"]
+];
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const now=new Date();
+const inAdvent=now.getMonth()===11&&now.getDate()<=24;
+const today=inAdvent?now.getDate():24;
+const maxOpen=(now.getMonth()===11&&now.getDate()<=24)?today:24;
+let day=today;
+const TOTAL=600;let left=TOTAL,tick=null;
+const LEN=276.46;
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function paint(){$("clock").textContent=fmt(left);$("arc").setAttribute("stroke-dashoffset",String(LEN*(1-left/TOTAL)))}
+function stop(){clearInterval(tick);tick=null}
+function setGo(label){$("go").textContent=label}
+function start(){
+  if(left<=0)return;
+  tick=setInterval(()=>{left--;paint();if(left<=0){stop();setGo("Tempo scaduto");$("go").disabled=true;$("msg").textContent="Tempo! Posa la penna, rileggi e rispondi alla domanda qui sopra.";}},1000);
+  setGo("Pausa");$("msg").textContent="Scrivi senza fermarti. Non rileggere, non correggere.";$("txt").focus();
+}
+$("go").addEventListener("click",()=>{if(tick){stop();setGo("Riprendi");$("msg").textContent="In pausa. Riprendi quando sei pronto.";}else start()});
+$("reset").addEventListener("click",()=>{stop();left=TOTAL;paint();$("go").disabled=false;setGo("Inizia i 10 minuti");$("msg").textContent="Quando parte il tempo, scrivi senza fermarti e senza correggere."});
+
+function words(t){const m=t.trim().match(/\S+/g);return m?m.length:0}
+function key(d){return "scritturanima-giorno-"+d}
+function load(){
+  const [t,p,k,tl]=DAYS[day-1];
+  $("doorN").textContent=day;$("exTitle").textContent=t;$("exPrompt").textContent=p;$("exKind").textContent=k;$("exTail").textContent=tl;
+  $("exDate").textContent=(inAdvent&&day===today)?"Casella di oggi":"Casella del "+day+" dicembre";
+  $("paperLabel").textContent="Il tuo foglio · "+t;
+  $("txt").value=store.get(key(day))||"";$("count").textContent=words($("txt").value)+" parole";
+  renderDoors();
+}
+function renderDoors(){
+  $("doors").innerHTML=DAYS.map((d,i)=>{const n=i+1,lock=n>maxOpen,done=!!store.get(key(n));
+    return `<button type="button" data-d="${n}" ${lock?"disabled":""} aria-current="${n===day}" class="${done?"done":""}" aria-label="${n} dicembre${lock?", ancora chiusa":""}">${n}</button>`}).join("");
+}
+$("doors").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(!b||b.disabled)return;day=+b.dataset.d;load();$("exTitle").scrollIntoView({behavior:"smooth",block:"start"})});
+let saveT=null;
+$("txt").addEventListener("input",()=>{$("count").textContent=words($("txt").value)+" parole";clearTimeout(saveT);saveT=setTimeout(()=>{const v=$("txt").value;v.trim()?store.set(key(day),v):store.del(key(day));renderDoors()},400)});
+function fullText(){const [t]=DAYS[day-1];return "Scrittur-Anima · "+day+" dicembre · "+t+"\n\n"+$("txt").value}
+function flash(id,label,orig){$(id).textContent=label;setTimeout(()=>{$(id).textContent=orig},2600)}
+$("share").addEventListener("click",async()=>{
+  if(!$("txt").value.trim()){flash("share","Il foglio è vuoto","Salva o invia");return}
+  const text=fullText();
+  if(navigator.share){try{await navigator.share({title:"Il mio foglio di Scrittur-Anima",text});return}catch(e){if(e&&e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(text);$("msg").textContent="Testo copiato: incollalo nelle Note o in una mail a te stesso.";flash("share","Copiato","Salva o invia")}
+  catch(e){$("txt").select();$("msg").textContent="Testo selezionato: copialo e incollalo nelle Note.";}
+});
+$("dl").addEventListener("click",()=>{
+  if(!$("txt").value.trim()){flash("dl","Il foglio è vuoto","Scarica .txt");return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([fullText()],{type:"text/plain;charset=utf-8"}));a.download="scrittur-anima-"+day+"-dicembre.txt";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+});
+let armed=false;
+$("clear").addEventListener("click",()=>{if(!armed){armed=true;$("clear").textContent="Sicuro? Tocca di nuovo";setTimeout(()=>{armed=false;$("clear").textContent="Cancella il foglio"},3000);return}armed=false;$("txt").value="";store.del(key(day));$("count").textContent="0 parole";$("clear").textContent="Cancella il foglio";renderDoors()});
+paint();load();
+}
+</script>
+
+</body>
+</html>
